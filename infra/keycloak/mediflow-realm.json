@@ -1,0 +1,52 @@
+{
+  "realm": "mediflow-dev",
+  "enabled": true,
+  "displayName": "MediFlow AI (Local Dev)",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "org_admin" },
+      { "name": "front_desk" },
+      { "name": "clinician" },
+      { "name": "coder" },
+      { "name": "biller" },
+      { "name": "auth_specialist" },
+      { "name": "compliance_officer" },
+      { "name": "patient" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "mediflow-web",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["http://localhost:3000"]
+    },
+    {
+      "clientId": "mediflow-api",
+      "enabled": true,
+      "bearerOnly": true
+    }
+  ],
+  "users": [
+    {
+      "username": "dev-admin",
+      "email": "dev-admin@mediflow.local",
+      "enabled": true,
+      "firstName": "Dev",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["org_admin"]
+    }
+  ]
+}
